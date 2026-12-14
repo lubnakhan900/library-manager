@@ -50,6 +50,47 @@ void displayBooks() {
     }
 }
 
+void issueBook() {
+    int id;
+    cout << "\nEnter Book ID to issue: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (b.available) {
+                b.available = false;
+                cout << "\nBook issued successfully!\n";
+            } else {
+                cout << "\nBook is already issued!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+void returnBook() {
+    int id;
+    cout << "\nEnter Book ID to return: ";
+    cin >> id;
+
+    for (Book& b : books) {
+        if (b.id == id) {
+            if (!b.available) {
+                b.available = true;
+                cout << "\nBook returned successfully!\n";
+            } else {
+                cout << "\nBook is already available!\n";
+            }
+            return;
+        }
+    }
+
+    cout << "\nBook not found!\n";
+}
+
+
 int main() {
     int choice;
 
@@ -57,7 +98,13 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
+<<<<<<< HEAD
         cout << "0. Exit Library Manager\n";
+=======
+       cout << "0. Exit Library Manager\n";
+        cout << "4. Issue Book\n";
+        cout << "5. Return Book\n";
+>>>>>>> feature/issue-return
         cout << "Enter choice: ";
 
         cin >> choice;
@@ -74,9 +121,17 @@ int main() {
             case 0:
                 cout << "\nExiting Library Manager...\n";
                 break;
+            case 4:
+                issueBook();
+                break;
+
+            case 5:
+                returnBook();
+    break;
 
             default:
                 cout << "\nInvalid choice!\n";
+
         }
 
     } while (choice != 0);
