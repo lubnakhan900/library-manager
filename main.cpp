@@ -57,7 +57,7 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
-        cout << "0. Exit\n";
+        cout << "0. Exit Library Manager\n";
         cout << "Enter choice: ";
 
         cin >> choice;
