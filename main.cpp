@@ -98,7 +98,7 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
-        cout << "0. Exit\n";
+       cout << "0. Close Library System\n";
         cout << "4. Issue Book\n";
         cout << "5. Return Book\n";
         cout << "Enter choice: ";
