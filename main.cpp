@@ -49,6 +49,32 @@ void displayBooks() {
         cout << "\n";
     }
 }
+void searchBook() {
+    int searchId;
+    bool found = false;
+
+    cout << "\nEnter Book ID to search: ";
+    cin >> searchId;
+
+    for (const Book& b : books) {
+        if (b.id == searchId) {
+            cout << "\nBook Found!";
+            cout << "\nID: " << b.id;
+            cout << "\nTitle: " << b.title;
+            cout << "\nAuthor: " << b.author;
+            cout << "\nStatus: "
+                 << (b.available ? "Available" : "Issued");
+            cout << "\n";
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        cout << "\nBook not found!\n";
+    }
+}
 
 int main() {
     int choice;
@@ -58,6 +84,7 @@ int main() {
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
         cout << "0. Exit\n";
+        cout << "3. Search Book\n";
         cout << "Enter choice: ";
 
         cin >> choice;
@@ -75,10 +102,15 @@ int main() {
                 cout << "\nExiting Library Manager...\n";
                 break;
 
+            case 3:
+                 searchBook();
+                break;
+
             default:
                 cout << "\nInvalid choice!\n";
-        }
 
+        }
+        
     } while (choice != 0);
 
     return 0;
