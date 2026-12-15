@@ -20,7 +20,7 @@ void addBook() {
     cout << "\nEnter Book ID: ";
     cin >> b.id;
 
-    // Check duplicate Book ID
+    // Duplicate ID check
     for (const Book& existing : books) {
         if (existing.id == b.id) {
             cout << "\nError: Book ID already exists!\n";
