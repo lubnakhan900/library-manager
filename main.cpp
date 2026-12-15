@@ -13,11 +13,21 @@ struct Book {
 
 vector<Book> books;
 
+
 void addBook() {
     Book b;
 
     cout << "\nEnter Book ID: ";
     cin >> b.id;
+
+    // Check duplicate Book ID
+    for (const Book& existing : books) {
+        if (existing.id == b.id) {
+            cout << "\nError: Book ID already exists!\n";
+            return;
+        }
+    }
+
     cin.ignore();
 
     cout << "Enter Book Title: ";
@@ -31,6 +41,7 @@ void addBook() {
 
     cout << "\nBook added successfully!\n";
 }
+
 
 void displayBooks() {
     if (books.empty()) {
@@ -47,6 +58,32 @@ void displayBooks() {
         cout << "\nStatus: "
              << (b.available ? "Available" : "Issued");
         cout << "\n";
+    }
+}
+void searchBook() {
+    int searchId;
+    bool found = false;
+
+    cout << "\nEnter Book ID to search: ";
+    cin >> searchId;
+
+    for (const Book& b : books) {
+        if (b.id == searchId) {
+            cout << "\nBook Found!";
+            cout << "\nID: " << b.id;
+            cout << "\nTitle: " << b.title;
+            cout << "\nAuthor: " << b.author;
+            cout << "\nStatus: "
+                 << (b.available ? "Available" : "Issued");
+            cout << "\n";
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        cout << "\nBook not found!\n";
     }
 }
 
@@ -91,6 +128,7 @@ void returnBook() {
 }
 
 
+
 int main() {
     int choice;
 
@@ -98,15 +136,12 @@ int main() {
         cout << "\n===== LIBRARY MANAGER =====\n";
         cout << "1. Add Book\n";
         cout << "2. Display Books\n";
-<<<<<<< HEAD
-        cout << "0. Exit Library Manager\n";
-=======
-       cout << "0. Exit Library Manager\n";
+        cout << "3. Search Book\n";
         cout << "4. Issue Book\n";
         cout << "5. Return Book\n";
->>>>>>> feature/issue-return
-        cout << "Enter choice: ";
+        cout << "0. Exit Library Manager\n";
 
+        cout << "Enter choice: ";
         cin >> choice;
 
         switch (choice) {
@@ -118,20 +153,24 @@ int main() {
                 displayBooks();
                 break;
 
-            case 0:
-                cout << "\nExiting Library Manager...\n";
+            case 3:
+                searchBook();
                 break;
+
             case 4:
                 issueBook();
                 break;
 
             case 5:
                 returnBook();
-    break;
+                break;
+
+            case 0:
+                cout << "\nExiting Library Manager...\n";
+                break;
 
             default:
                 cout << "\nInvalid choice!\n";
-
         }
 
     } while (choice != 0);
